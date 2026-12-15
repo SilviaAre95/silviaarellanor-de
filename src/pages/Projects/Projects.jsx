@@ -1,4 +1,4 @@
-import { FaGithub, FaExternalLinkAlt } from "react-icons/fa";
+import { FaGithub, FaExternalLinkAlt, FaBookOpen } from "react-icons/fa";
 
 // Import local images
 import homaImage from "@/assets/images/homa_dashboard.webp";
@@ -73,6 +73,7 @@ const allProjects = [
     ],
     backgroundImage: wayworksImage,
     githubLink: "https://github.com/SilviaAre95/wayworks",
+    guideLink: "https://github.com/SilviaAre95/wayworks/blob/main/docs/start-here.md",
     liveLink: null,
     company: "Open Source",
     year: "2026"
@@ -130,6 +131,12 @@ const ProjectCard = ({ project, tone }) => {
             <a href={project.githubLink} target="_blank" rel="noopener noreferrer">
               <FaGithub size={15} />
               Code
+            </a>
+          )}
+          {project.guideLink && (
+            <a href={project.guideLink} target="_blank" rel="noopener noreferrer">
+              <FaBookOpen size={14} />
+              Start here
             </a>
           )}
           {project.liveLink && (

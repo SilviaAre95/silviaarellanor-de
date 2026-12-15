@@ -3,13 +3,14 @@ id: portfolio-projects
 title: Portfolio Projects
 status: implemented
 created_at: 2026-07-27
-last_modified: 2026-09-07
+last_modified: 2026-12-15
 owner: Silvia Arellano
 depends_on: [site-navigation, contact-inquiry, brand-identity]
 acceptance_criteria:
   - The Home page presents a Projects section focused on recent work and business outcomes.
   - Each project card identifies the project, organization or open-source context, year, summary, and available outcome metrics.
   - Open-source projects can link visitors to their public source repositories.
+  - Open-source projects can link visitors to a public getting-started guide hosted with their source.
   - Proprietary projects are clearly labeled when source code and demos cannot be shared.
   - Proprietary project cards direct interested visitors to the Contact section.
   - External repository links open separately without replacing the portfolio page.
@@ -20,6 +21,7 @@ non_goals:
   - Fabricate public demos or repository links for proprietary work.
   - Provide project filtering, searching, sorting, or a content-management interface.
   - Function as an issue tracker, contribution portal, or project documentation site.
+  - Host or copy project guides on the site; guides stay in the project's own repository.
   - Present every engagement Silvia has completed.
 test_plan:
   - Visit the Projects section at small and large viewport widths and verify the responsive card layout.

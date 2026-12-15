@@ -4,6 +4,13 @@ Append-only history of changes to this feature. Newest entries appear first.
 
 ---
 
+## 2026-12-15 — getting-started guide link
+
+- **Added**: open-source cards can link to a public getting-started guide kept in the project's own repository. The wayworks card gets a "Start here" link to `docs/start-here.md` in the wayworks repo, opening in a new tab like the Code link.
+- **Non-goal added**: the site never hosts or copies a project guide.
+- **Files touched**: src/pages/Projects/Projects.jsx
+- **Approved via**: diff-first escape hatch
+
 ## 2026-09-07 — project order
 
 - **Changed**: the Playtomic CDC pipeline leads and wayworks moves to second from last, at Silvia's request. Order is now CDC, Grupo Homa, Worky, wayworks, portfolio. Card grounds follow position, so the cycle re-lands as sea, chrome, abyss, sea, chrome.
