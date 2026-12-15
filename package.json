@@ -12,8 +12,6 @@
     "resume:build": "node scripts/resume/build-resumes.mjs",
     "resume:verify-publication": "node scripts/resume/verify-publication.mjs",
     "test:resume": "node --test scripts/resume/*.test.mjs",
-    "predeploy": "npm run build && npm run resume:verify-publication",
-    "deploy": "gh-pages -d dist",
     "postbuild": "cp dist/index.html dist/404.html",
     "prebuild": "node scripts/fetch-blog.mjs && npm run resume:build"
   },
@@ -48,7 +46,6 @@
     "eslint-plugin-react": "^7.37.2",
     "eslint-plugin-react-hooks": "^5.0.0",
     "eslint-plugin-react-refresh": "^0.4.14",
-    "gh-pages": "^6.3.0",
     "globals": "^15.12.0",
     "postcss": "^8.4.49",
     "tailwindcss": "^3.4.17",

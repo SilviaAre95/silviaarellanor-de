@@ -208,21 +208,18 @@ This project is configured for easy deployment to GitHub Pages:
    cp .env.example .env
    ```
 
-### Deploy to GitHub Pages
-1. Push your changes to the main branch
-2. Run the deployment command:
-   ```bash
-   npm run deploy
-   ```
-   This will:
-   - Build the project for production
-   - Deploy to the `gh-pages` branch
-   - Make your site available at `https://yourusername.github.io/repositoryname/`
+### Deploy
+Merging to `main` deploys. The CI workflow (`.github/workflows/ci.yml`) lints, builds and publishes the site to GitHub Pages at **https://www.silviadata.dev**. It also rebuilds every Monday so the blog section picks up new Medium posts. Pull requests run the same lint and build without deploying.
 
-### GitHub Pages Configuration
-- The site is configured with the correct base path for GitHub Pages
-- Vite automatically handles asset paths for subdirectory deployment
-- React Router is configured with the appropriate basename for production
+To check a change locally before merging:
+```bash
+npm run lint && npm run build
+```
+The build compiles the resumes with `tectonic`, so install it first.
+
+### GitHub Pages configuration
+- The site is served from the domain root (`base: "/"` in `vite.config.js`), using the custom domain in `public/CNAME`.
+- `postbuild` copies `index.html` to `404.html`, so deep links load the app.
 
 ## 📝 License
 This project is licensed under the MIT License - see the LICENSE file for details.
