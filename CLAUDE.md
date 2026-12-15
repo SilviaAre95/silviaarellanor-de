@@ -7,7 +7,7 @@ Silvia's personal site/portfolio — ventures, open-source work, consultancy, bl
 - **Vault note**: `02-Projects/personal-website.md`
 - **Linear project**: Personal Website
 - **Verify**: `npm run lint && npm run build`
-- **Deploy**: `npm run deploy` → gh-pages → GitHub Pages, CNAME **www.silviadata.dev**
+- **Deploy**: merging to `main` deploys. CI (`.github/workflows/ci.yml`) lints, builds and publishes to GitHub Pages, and rebuilds weekly for new blog posts. CNAME **www.silviadata.dev**. The `gh-pages` branch is stale since 2025; don't deploy by hand.
 - **MCPs used**: none
 
 ## Brand
