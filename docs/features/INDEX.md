@@ -28,7 +28,7 @@ Source of truth for what this product **does** and **does not** do. Every code c
 | `profile-beyond` | Beyond the Code | implemented | About page closes with an introduction and pursuit cards fed by a data file. | Dated activity log; dedicated route or nav entry |
 | `brand-identity` | Brand Identity | implemented | Closed wave-based palette, Archivo, and lowercase voice style every surface. | Resume restyling; dark mode |
 | `content-free-workflows` | Free Workflows | implemented | Home section promotes the free solopreneur workflows and links to their guide. | Editing the workflow text; email gating |
-| `content-free-page` | Free Material Page | implemented | /free page helps visitors set up the free workflows in Claude or ChatGPT. | Storing form input; email gating |
+| `content-free-page` | Free Material Page | implemented | /free page helps visitors set up the free workflows in Claude or ChatGPT. | Asking visitors for setup info; email gating |
 
 <!-- Append new rows above this comment. Keep the summary column ≤ 15 words. -->
 

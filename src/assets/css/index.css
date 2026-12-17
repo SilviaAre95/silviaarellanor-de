@@ -856,7 +856,7 @@
 }
 
 /* Free material page (/free). Foam ground, abyss ink, --deep for secondary
-   text and links, chrome only as a hover rule. Code and the note preview keep
+   text and links, chrome only as a hover rule. Inline code keeps
    the one typeface: no monospace, per the closed type system. */
 
 .free {
@@ -913,7 +913,6 @@
   font-size: 0.9375rem;
 }
 
-.free__hint,
 .free__aside {
   margin: 0.85rem 0 0;
   max-width: 62ch;
@@ -970,38 +969,6 @@
 
 .free__how li + li {
   margin-top: 0.45rem;
-}
-
-.free__note {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  margin-top: 1.5rem;
-}
-
-.free__form .field input::placeholder {
-  color: var(--deep);
-  opacity: 0.55;
-}
-
-.free__preview {
-  align-self: start;
-  position: sticky;
-  top: 6rem;
-}
-
-.free__preview pre {
-  margin: 0 0 1rem;
-  min-height: 9rem;
-  padding: 1.1rem 1.2rem;
-  border-radius: 6px;
-  background: var(--deep);
-  color: var(--foam);
-  font-family: inherit;
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
 }
 
 .free__btn {
@@ -1120,13 +1087,8 @@
 }
 
 @media (max-width: 760px) {
-  .free__note,
   .free__cards {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .free__preview {
-    position: static;
   }
 }
 
