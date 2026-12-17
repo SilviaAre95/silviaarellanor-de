@@ -6,29 +6,13 @@ import { freeWorkflows } from "@/data/freeWorkflows";
 // committed copy is the fallback when GitHub is unreachable.
 import fetched from "@/data/workflows.json";
 
-// docs/features/content-free-page.md. Everything typed here stays in the
-// visitor's browser: no storage, no requests, no tracking.
+// docs/features/content-free-page.md. No setup questions: the workflows ask,
+// only if they need to, while they're in use.
 
 const byslug = Object.fromEntries(fetched.map((w) => [w.slug, w]));
 const workflows = freeWorkflows
   .filter((w) => byslug[w.slug])
   .map((w) => ({ ...w, ...byslug[w.slug] }));
-
-const NOTE_FIELDS = [
-  { id: "what", label: "What I do, in one sentence", placeholder: "I help small cafés set up their bookkeeping." },
-  { id: "clients", label: "Who my clients are", placeholder: "Independent café owners in Berlin" },
-  { id: "process", label: "How I usually work with a client", placeholder: "Intro call, 3-month package, a check-in every two weeks" },
-  { id: "prices", label: "My prices or packages (optional)", placeholder: "€600 per month" },
-  { id: "voice", label: "How I write, in three words", placeholder: "warm, brief, direct" },
-  { id: "channels", label: "Channels I post on", placeholder: "LinkedIn and a monthly newsletter" },
-];
-
-const buildNote = (values) => {
-  const lines = NOTE_FIELDS.filter((f) => values[f.id]?.trim()).map(
-    (f) => `- ${f.label.replace(" (optional)", "")}: ${values[f.id].trim()}`,
-  );
-  return lines.length ? ["About my business", ...lines].join("\n") : "";
-};
 
 // Clipboard API where allowed, with the textarea fallback for older browsers
 // and non-secure contexts.
@@ -78,11 +62,11 @@ const SETUP = {
     <>In the Claude desktop app, open <strong>Customize</strong>, then <strong>Plugins</strong>.</>,
     <>Click <strong>Add</strong>, then <strong>Add marketplace</strong>, and type <code>SilviaAre95/wayworks</code>.</>,
     <>Install <strong>solo</strong> and make sure it&rsquo;s switched on.</>,
-    <>Start a chat, paste your note once, then type a workflow&rsquo;s command, such as <code>/solo:inbox</code>.</>,
+    <>Start a chat and type a workflow&rsquo;s command, such as <code>/solo:inbox</code>, then paste what it should work on.</>,
   ],
   chatgpt: [
     <>In ChatGPT, create a <strong>Project</strong> (or a custom GPT) for the workflow, for example &ldquo;Inbox&rdquo;.</>,
-    <>Click <strong>Copy instructions</strong> on the workflow below. If you filled in your note, it&rsquo;s included.</>,
+    <>Click <strong>Copy instructions</strong> on the workflow below.</>,
     <>Paste it into the project&rsquo;s <strong>instructions</strong> and save.</>,
     <>Start a chat in that project and say what you need, for example &ldquo;here are today&rsquo;s emails&rdquo;.</>,
   ],
@@ -90,8 +74,6 @@ const SETUP = {
 
 export default function Free() {
   const [ai, setAi] = useState("claude");
-  const [values, setValues] = useState({});
-  const note = buildNote(values);
 
   useEffect(() => {
     const previous = document.title;
@@ -101,15 +83,14 @@ export default function Free() {
     };
   }, []);
 
-  const instructionsFor = (w) => (note ? `${w.instructions}\n\n---\n\n${note}` : w.instructions);
-
   return (
     <section className="free">
       <div className="wrap">
         <h1 className="free__title">Free AI workflows for solopreneurs</h1>
         <p className="free__lede">
           Four ready-made workflows for the busywork of a one-person business. They&rsquo;re
-          free, they work in Claude and ChatGPT, and setup takes about five minutes.
+          free, they work in Claude and ChatGPT, and there&rsquo;s nothing to fill in: pick one and
+          go. Each workflow learns how you work as you use it.
         </p>
 
         <ol className="free__steps">
@@ -147,40 +128,7 @@ export default function Free() {
 
           <li className="free__step">
             <h2>
-              <span className="free__num">2</span> Tell it about your business
-            </h2>
-            <p className="free__hint">
-              Every workflow reads this note so its writing sounds like you. Fill in what you
-              like; nothing you type leaves your browser.
-            </p>
-            <div className="free__note">
-              <form className="free__form" onSubmit={(e) => e.preventDefault()}>
-                {NOTE_FIELDS.map((f) => (
-                  <p className="field" key={f.id}>
-                    <label htmlFor={`note-${f.id}`}>{f.label}</label>
-                    <input
-                      id={`note-${f.id}`}
-                      type="text"
-                      autoComplete="off"
-                      placeholder={f.placeholder}
-                      value={values[f.id] || ""}
-                      onChange={(e) => setValues((v) => ({ ...v, [f.id]: e.target.value }))}
-                    />
-                  </p>
-                ))}
-              </form>
-              <div className="free__preview">
-                <pre aria-label="Your note">
-                  {note || "Your note appears here as you type."}
-                </pre>
-                <CopyButton text={note} label="Copy my note" disabled={!note} />
-              </div>
-            </div>
-          </li>
-
-          <li className="free__step">
-            <h2>
-              <span className="free__num">3</span> Pick a workflow
+              <span className="free__num">2</span> Pick a workflow
             </h2>
             <ul className="free__cards">
               {workflows.map((w) => (
@@ -193,7 +141,7 @@ export default function Free() {
                     </p>
                   )}
                   <div className="free__actions">
-                    <CopyButton text={instructionsFor(w)} label="Copy instructions" />
+                    <CopyButton text={w.instructions} label="Copy instructions" />
                     {ai === "chatgpt" && (
                       <a className="free__link" href={w.zip} download>
                         <FaDownload aria-hidden="true" />
