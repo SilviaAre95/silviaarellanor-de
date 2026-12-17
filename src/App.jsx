@@ -8,6 +8,7 @@ import Header from "./pages/Header/Header";
 import Hero from "./pages/Hero/Hero";
 import Skills from "./pages/Skills/Skills";
 import Blog from "./pages/Blog/Blog";
+import FreeWorkflows from "./pages/FreeWorkflows/FreeWorkflows";
 import Products from "./pages/Products/Products";
 import Legal from "./pages/Legal/Legal";
 import IndustryBanner from "./components/IndustryBanner";
@@ -45,6 +46,7 @@ export default function App() {
       <Projects />
       <IndustryBanner />
       <Blog />
+      <FreeWorkflows />
       <Contact />
     </>
   );

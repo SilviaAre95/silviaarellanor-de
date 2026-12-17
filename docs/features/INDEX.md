@@ -27,6 +27,7 @@ Source of truth for what this product **does** and **does not** do. Every code c
 | `products-catalog` | Products Catalog | in-progress | Standalone catalog previews Gumroad products pending launch confirmation. | On-site commerce; pre-launch navigation promotion |
 | `profile-beyond` | Beyond the Code | implemented | About page closes with an introduction and pursuit cards fed by a data file. | Dated activity log; dedicated route or nav entry |
 | `brand-identity` | Brand Identity | implemented | Closed wave-based palette, Archivo, and lowercase voice style every surface. | Resume restyling; dark mode |
+| `content-free-workflows` | Free Workflows | implemented | Home section promotes the free solopreneur workflows and links to their guide. | Hosting the workflow files; email gating |
 
 <!-- Append new rows above this comment. Keep the summary column ≤ 15 words. -->
 
