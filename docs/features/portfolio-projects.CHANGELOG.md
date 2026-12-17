@@ -4,6 +4,12 @@ Append-only history of changes to this feature. Newest entries appear first.
 
 ---
 
+## 2026-12-17 — wayworks card refresh
+
+- **Changed**: wayworks outcome figures updated to 16 plugins and 58 skills; description now mentions the free workflows for non-developers in Claude and ChatGPT.
+- **Files touched**: src/pages/Projects/Projects.jsx
+- **Approved via**: in-spec content update (no criteria changed)
+
 ## 2026-12-15 — getting-started guide link
 
 - **Added**: open-source cards can link to a public getting-started guide kept in the project's own repository. The wayworks card gets a "Start here" link to `docs/start-here.md` in the wayworks repo, opening in a new tab like the Code link.

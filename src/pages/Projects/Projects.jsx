@@ -66,10 +66,10 @@ const allProjects = [
   {
     title: "wayworks: an open-source way of work",
     description:
-      "My way of building with coding agents, packaged as a Claude Code plugin marketplace. It wires the code to a second brain (Obsidian) and a tracker (Linear). Try it: claude plugin marketplace add SilviaAre95/wayworks",
+      "My way of building with coding agents, packaged as a Claude Code plugin marketplace. It wires the code to a second brain (Obsidian) and a tracker (Linear). It also ships free workflows for non-developers, in Claude and ChatGPT. Try it: claude plugin marketplace add SilviaAre95/wayworks",
     outcomes: [
-      { value: "15", label: "plugins" },
-      { value: "43", label: "skills" },
+      { value: "16", label: "plugins" },
+      { value: "58", label: "skills" },
     ],
     backgroundImage: wayworksImage,
     githubLink: "https://github.com/SilviaAre95/wayworks",

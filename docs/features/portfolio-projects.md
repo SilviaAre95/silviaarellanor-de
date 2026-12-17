@@ -3,7 +3,7 @@ id: portfolio-projects
 title: Portfolio Projects
 status: implemented
 created_at: 2026-07-27
-last_modified: 2026-12-15
+last_modified: 2026-12-17
 owner: Silvia Arellano
 depends_on: [site-navigation, contact-inquiry, brand-identity]
 acceptance_criteria:

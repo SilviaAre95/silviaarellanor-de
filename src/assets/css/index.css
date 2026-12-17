@@ -817,6 +817,44 @@
   color: var(--abyss);
 }
 
+/* Free workflows. Reuses the Blog section's list and pill; adds only the row
+   that pairs the pill with a quieter route to Contact. --deep on foam, since
+   --sea as text on foam fails contrast. */
+
+.kit {
+  padding-top: 0;
+}
+
+.kit__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+  margin-top: 2rem;
+}
+
+.kit__actions .notes__all {
+  margin-top: 0;
+}
+
+.kit__actions .notes__all svg {
+  width: 0.75em;
+  height: 0.75em;
+}
+
+.kit__custom {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--deep);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.kit__custom:hover {
+  border-bottom-color: var(--chrome);
+}
+
 @media (max-width: 700px) {
   .post {
     flex-direction: column;
