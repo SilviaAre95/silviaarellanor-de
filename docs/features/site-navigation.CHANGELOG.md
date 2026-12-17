@@ -4,6 +4,12 @@ Append-only history of changes to this feature. Newest entries appear first.
 
 ---
 
+## 2026-12-17 — /free route
+
+- **Changed**: the global header also covers the new /free page. No navigation entry added.
+- **Files touched**: src/App.jsx
+- **Approved via**: diff-first escape hatch
+
 ## 2026-09-07 — Header rebuilt to the reference composition
 
 - **Changed (spec change)**: `fixed` → `sticky`. The reference has the bar sitting inside the crest at rest; sticky keeps that composition while still following the reader down the page, so the destination remains reachable.

@@ -855,6 +855,281 @@
   border-bottom-color: var(--chrome);
 }
 
+/* Free material page (/free). Foam ground, abyss ink, --deep for secondary
+   text and links, chrome only as a hover rule. Code and the note preview keep
+   the one typeface: no monospace, per the closed type system. */
+
+.free {
+  padding-block: clamp(6.5rem, 12vw, 8.5rem) clamp(3.5rem, 8vw, 6rem);
+  color: var(--abyss);
+}
+
+.free__title {
+  margin: 0;
+  max-width: 18ch;
+  font-size: clamp(2.1rem, 1.3rem + 3vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.free__lede {
+  margin: 1.1rem 0 0;
+  max-width: 56ch;
+  font-size: clamp(1.02rem, 0.98rem + 0.3vw, 1.15rem);
+  color: var(--deep);
+}
+
+.free__steps {
+  margin: clamp(2.5rem, 6vw, 3.75rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.free__step {
+  padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid rgba(14, 32, 25, 0.14);
+}
+
+.free__step h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.6rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.free__num {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 100px;
+  background: var(--abyss);
+  color: var(--foam);
+  font-size: 0.9375rem;
+}
+
+.free__hint,
+.free__aside {
+  margin: 0.85rem 0 0;
+  max-width: 62ch;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--deep);
+}
+
+.free code {
+  font-family: inherit;
+  font-weight: 600;
+  color: var(--abyss);
+  border-bottom: 1.5px solid var(--chrome);
+}
+
+.free__toggle {
+  display: inline-flex;
+  gap: 0.35rem;
+  margin-top: 1.25rem;
+  padding: 0.3rem;
+  border: 1px solid rgba(14, 32, 25, 0.3);
+  border-radius: 100px;
+}
+
+.free__toggle button {
+  padding: 0.5rem 1.2rem;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  color: var(--abyss);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.free__toggle button[aria-pressed="true"] {
+  background: var(--abyss);
+  color: var(--foam);
+}
+
+.free__toggle button:focus-visible,
+.free__btn:focus-visible {
+  outline: 2px solid var(--deep);
+  outline-offset: 2px;
+}
+
+.free__how {
+  margin: 1.35rem 0 0;
+  padding-left: 1.25rem;
+  max-width: 62ch;
+  line-height: 1.6;
+}
+
+.free__how li + li {
+  margin-top: 0.45rem;
+}
+
+.free__note {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  margin-top: 1.5rem;
+}
+
+.free__form .field input::placeholder {
+  color: var(--deep);
+  opacity: 0.55;
+}
+
+.free__preview {
+  align-self: start;
+  position: sticky;
+  top: 6rem;
+}
+
+.free__preview pre {
+  margin: 0 0 1rem;
+  min-height: 9rem;
+  padding: 1.1rem 1.2rem;
+  border-radius: 6px;
+  background: var(--deep);
+  color: var(--foam);
+  font-family: inherit;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.free__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.6rem 1.15rem;
+  border: 1.5px solid var(--abyss);
+  border-radius: 100px;
+  background: var(--abyss);
+  color: var(--foam);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.free__btn:hover:not(:disabled) {
+  background: var(--sea);
+  color: var(--abyss);
+  border-color: var(--sea);
+}
+
+.free__btn:disabled {
+  background: transparent;
+  color: var(--deep);
+  border-color: rgba(14, 32, 25, 0.3);
+  cursor: not-allowed;
+}
+
+.free__btn svg,
+.free__link svg {
+  width: 0.85em;
+  height: 0.85em;
+}
+
+.free__cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.free__card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.4rem;
+  border: 1px solid rgba(14, 32, 25, 0.2);
+  border-radius: 6px;
+}
+
+.free__card h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.free__card p {
+  margin: 0.5rem 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--deep);
+}
+
+.free__card .free__cmd {
+  color: var(--abyss);
+}
+
+.free__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  margin-top: auto;
+  padding-top: 1.1rem;
+}
+
+.free__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--deep);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  transition: border-color 0.2s ease;
+}
+
+.free__link:hover {
+  border-bottom-color: var(--chrome);
+}
+
+.free__end {
+  padding-top: clamp(1.75rem, 4vw, 2.5rem);
+  border-top: 1px solid rgba(14, 32, 25, 0.14);
+}
+
+.free__end p {
+  margin: 0;
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+.free__end .notes__all {
+  margin-top: 1.25rem;
+}
+
+.free__end .notes__all svg {
+  width: 0.75em;
+  height: 0.75em;
+}
+
+@media (max-width: 760px) {
+  .free__note,
+  .free__cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .free__preview {
+    position: static;
+  }
+}
+
 @media (max-width: 700px) {
   .post {
     flex-direction: column;

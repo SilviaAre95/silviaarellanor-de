@@ -13,7 +13,7 @@
     "resume:verify-publication": "node scripts/resume/verify-publication.mjs",
     "test:resume": "node --test scripts/resume/*.test.mjs",
     "postbuild": "cp dist/index.html dist/404.html",
-    "prebuild": "node scripts/fetch-blog.mjs && npm run resume:build"
+    "prebuild": "node scripts/fetch-blog.mjs && node scripts/fetch-workflows.mjs && npm run resume:build"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
