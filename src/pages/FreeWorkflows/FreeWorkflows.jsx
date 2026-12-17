@@ -1,32 +1,10 @@
+import { Link } from "react-router-dom";
 import { FaArrowRight } from "react-icons/fa";
+import { freeWorkflows } from "@/data/freeWorkflows";
 
-// The workflows themselves live in the open-source wayworks repository (the
-// `solo` plugin). The site only points to the guide; it never hosts or copies
-// the files (docs/features/content-free-workflows.md).
-const GUIDE_URL = "https://github.com/SilviaAre95/wayworks/blob/main/docs/solo.md";
-
-const workflows = [
-  {
-    name: "Inbox",
-    outcome:
-      "Your emails sorted by what needs you today, with replies drafted in your voice. Nothing is sent for you.",
-  },
-  {
-    name: "Client onboarding",
-    outcome:
-      "A welcome email, intake questions, a kickoff agenda and a first-week checklist for a new client, in one go.",
-  },
-  {
-    name: "Content repurposing",
-    outcome:
-      "One post, talk or call turned into LinkedIn posts, a newsletter section and short-video scripts.",
-  },
-  {
-    name: "Weekly review",
-    outcome: "A 15-minute check-in on wins, stuck work, money and leads, ending with next week's top 3.",
-  },
-];
-
+// The workflows live in the open-source wayworks repository (the `solo`
+// plugin). This section points to the /free page, which helps visitors set
+// them up (docs/features/content-free-workflows.md).
 export default function FreeWorkflows() {
   return (
     <section id="free-workflows" className="notes kit">
@@ -38,7 +16,7 @@ export default function FreeWorkflows() {
         </p>
 
         <ul className="notes__list">
-          {workflows.map((workflow) => (
+          {freeWorkflows.map((workflow) => (
             <li key={workflow.name}>
               <div className="post">
                 <div className="post__text">
@@ -51,15 +29,10 @@ export default function FreeWorkflows() {
         </ul>
 
         <div className="kit__actions">
-          <a
-            className="notes__all"
-            href={GUIDE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+          <Link className="notes__all" to="/free">
             Get the free workflows
             <FaArrowRight />
-          </a>
+          </Link>
           <a className="kit__custom" href="#contact">
             Need something custom? Let&rsquo;s talk &rarr;
           </a>

@@ -11,6 +11,7 @@ import Blog from "./pages/Blog/Blog";
 import FreeWorkflows from "./pages/FreeWorkflows/FreeWorkflows";
 import Products from "./pages/Products/Products";
 import Legal from "./pages/Legal/Legal";
+import Free from "./pages/Free/Free";
 import IndustryBanner from "./components/IndustryBanner";
 import Crest from "./components/Crest";
 import Footer from "./components/Footer";
@@ -60,6 +61,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/products" element={<Products />} />
           <Route path="/legal" element={<Legal />} />
+          <Route path="/free" element={<Free />} />
         </Routes>
       </main>
       {!isProductsPage && <Crest closing />}
